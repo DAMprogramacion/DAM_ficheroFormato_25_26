@@ -1,9 +1,6 @@
 package ejercicios.ejercicio2;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class ManagementAgency {
@@ -29,7 +26,8 @@ public class ManagementAgency {
         accounts.remove(iban);
     }
     public List<Account> getAccounts() {
-        return (List<Account>) accounts.values();
+     //   return (List<Account>) accounts.values(); da error
+        return new ArrayList<>(accounts.values());
     }
     public Account getAccountByIBAN (String iban) {
         return accounts.get(iban);
@@ -46,7 +44,7 @@ public class ManagementAgency {
                 filter(account -> account.getBankName().equalsIgnoreCase(bankName)).
                 collect(Collectors.toSet());
     }
-    public long getNumberOfAccountsFromABank (String bankName) {
+    public long getNumberOfAccountsVIPFromABank (String bankName) {
         return getAccountsFromABank(bankName).stream().
                 filter(Account::isVipCurrentAccount).
                 count();
